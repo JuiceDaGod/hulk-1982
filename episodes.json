@@ -1,0 +1,335 @@
+{
+  "series": "The Incredible Hulk (1982 NBC animated series)",
+  "episodes_total": 13,
+  "checked": "2026-12-09",
+  "air_date_note": "Air dates from epguides.com; IMDb and other guides swap a few 1983 dates (episodes 9-12).",
+  "dailymotion_note": "Every Dailymotion upload of this series found by search (IDs below, all from 2023) now returns 'deleted' from the Dailymotion API, and the Dailymotion API search found no live full episodes. Internet Archive copies are used instead.",
+  "dead_dailymotion_ids_by_episode": {
+    "2": "x8ofecg",
+    "3": "x8og28x",
+    "7": "x8ojo72",
+    "9": "x8h8mpd",
+    "10": "x8oojtj",
+    "13": "x8iqtqs"
+  },
+  "missing_episodes": [],
+  "episodes": [
+    {
+      "episode": 1,
+      "title": "Tomb of the Unknown Hulk",
+      "air_date": "1982-09-18",
+      "synopsis": "Cosmic rays make Bruce turn into the Hulk without getting angry, so he locks himself in a cave just as Doctor Octopus attacks Gamma Base.",
+      "video_url": "https://archive.org/download/incredible-hulk-1982-cartoon-series/Hulk%201982%20Episode%2001%20Tomb%20of%20the%20Unknown%20Hulk.mp4",
+      "source": "Internet Archive (archive.org) - 720p MP4",
+      "page_url": "https://archive.org/details/incredible-hulk-1982-cartoon-series",
+      "embed_url": "https://archive.org/embed/incredible-hulk-1982-cartoon-series/Hulk%201982%20Episode%2001%20Tomb%20of%20the%20Unknown%20Hulk.mp4",
+      "duration_seconds": 1416,
+      "duration": "23:35",
+      "thumbnail": "thumbs/ep01.jpg",
+      "backups": [
+        {
+          "source": "Internet Archive (archive.org) - 480p/360p MP4, smaller file",
+          "video_url": "https://archive.org/download/the-incredible-hulk-1982/Incredible%20Hulk%201982/The%20Incredible%20Hulk%201982%20Episode%2001%20%E2%80%93%20Tomb%20of%20the%20Unknown%20Hulk.mp4",
+          "embed_url": "https://archive.org/embed/the-incredible-hulk-1982/Incredible%20Hulk%201982/The%20Incredible%20Hulk%201982%20Episode%2001%20%E2%80%93%20Tomb%20of%20the%20Unknown%20Hulk.mp4",
+          "page_url": "https://archive.org/details/the-incredible-hulk-1982",
+          "duration_seconds": 1373
+        },
+        {
+          "source": "OK.ru",
+          "video_url": "https://ok.ru/video/2099084397120",
+          "embed_url": "https://ok.ru/videoembed/2099084397120",
+          "duration_seconds": 1403
+        },
+        {
+          "source": "YouTube (episodes 1 and 2 in one 55-minute video; not verified, YouTube blocked the check)",
+          "video_url": "https://www.youtube.com/watch?v=JhmvFBML90k",
+          "embed_url": "https://www.youtube.com/embed/JhmvFBML90k",
+          "duration_seconds": 3293
+        }
+      ],
+      "dailymotion": null
+    },
+    {
+      "episode": 2,
+      "title": "Prisoner of the Monster",
+      "air_date": "1982-09-25",
+      "synopsis": "Rick finds a map to a lost tribe's potion that could cure Bruce, while the Spymaster kidnaps Betty and her father and steals a deadly weapon.",
+      "video_url": "https://archive.org/download/incredible-hulk-1982-cartoon-series/Hulk%201982%20Episode%2002%20Prisoner%20of%20the%20Monster.mp4",
+      "source": "Internet Archive (archive.org) - 720p MP4",
+      "page_url": "https://archive.org/details/incredible-hulk-1982-cartoon-series",
+      "embed_url": "https://archive.org/embed/incredible-hulk-1982-cartoon-series/Hulk%201982%20Episode%2002%20Prisoner%20of%20the%20Monster.mp4",
+      "duration_seconds": 1417,
+      "duration": "23:37",
+      "thumbnail": "thumbs/ep02.jpg",
+      "backups": [
+        {
+          "source": "Internet Archive (archive.org) - 480p/360p MP4, smaller file",
+          "video_url": "https://archive.org/download/the-incredible-hulk-1982/Incredible%20Hulk%201982/The%20Incredible%20Hulk%201982%20Episode%2002%20%E2%80%93%20Prisoner%20of%20the%20Monster.mp4",
+          "embed_url": "https://archive.org/embed/the-incredible-hulk-1982/Incredible%20Hulk%201982/The%20Incredible%20Hulk%201982%20Episode%2002%20%E2%80%93%20Prisoner%20of%20the%20Monster.mp4",
+          "page_url": "https://archive.org/details/the-incredible-hulk-1982",
+          "duration_seconds": 1149
+        },
+        {
+          "source": "YouTube (episodes 1 and 2 in one 55-minute video; not verified, YouTube blocked the check)",
+          "video_url": "https://www.youtube.com/watch?v=JhmvFBML90k",
+          "embed_url": "https://www.youtube.com/embed/JhmvFBML90k",
+          "duration_seconds": 3293
+        }
+      ],
+      "dailymotion": null
+    },
+    {
+      "episode": 3,
+      "title": "Origin of the Hulk",
+      "air_date": "1982-10-02",
+      "synopsis": "A retelling of how Bruce became the Hulk, with alien spies after the secrets of his gamma bomb.",
+      "video_url": "https://archive.org/download/incredible-hulk-1982-cartoon-series/Hulk%201982%20Episode%2003%20Origin%20of%20the%20Hulk.mp4",
+      "source": "Internet Archive (archive.org) - 720p MP4",
+      "page_url": "https://archive.org/details/incredible-hulk-1982-cartoon-series",
+      "embed_url": "https://archive.org/embed/incredible-hulk-1982-cartoon-series/Hulk%201982%20Episode%2003%20Origin%20of%20the%20Hulk.mp4",
+      "duration_seconds": 1417,
+      "duration": "23:37",
+      "thumbnail": "thumbs/ep03.jpg",
+      "backups": [
+        {
+          "source": "Internet Archive (archive.org) - 480p/360p MP4, smaller file",
+          "video_url": "https://archive.org/download/the-incredible-hulk-1982/Incredible%20Hulk%201982/The%20Incredible%20Hulk%201982%20Episode%2003%20%E2%80%93%20Origin%20of%20the%20Hulk.mp4",
+          "embed_url": "https://archive.org/embed/the-incredible-hulk-1982/Incredible%20Hulk%201982/The%20Incredible%20Hulk%201982%20Episode%2003%20%E2%80%93%20Origin%20of%20the%20Hulk.mp4",
+          "page_url": "https://archive.org/details/the-incredible-hulk-1982",
+          "duration_seconds": 1360
+        }
+      ],
+      "dailymotion": null
+    },
+    {
+      "episode": 4,
+      "title": "When Monsters Meet",
+      "air_date": "1982-10-09",
+      "synopsis": "In Paris for a science conference, Bruce is offered a possible cure, but a descendant of Quasimodo wreaks havoc on the city.",
+      "video_url": "https://archive.org/download/incredible-hulk-1982-cartoon-series/Hulk%201982%20Episode%2004%20When%20Monsters%20Meet.mp4",
+      "source": "Internet Archive (archive.org) - 720p MP4",
+      "page_url": "https://archive.org/details/incredible-hulk-1982-cartoon-series",
+      "embed_url": "https://archive.org/embed/incredible-hulk-1982-cartoon-series/Hulk%201982%20Episode%2004%20When%20Monsters%20Meet.mp4",
+      "duration_seconds": 1410,
+      "duration": "23:29",
+      "thumbnail": "thumbs/ep04.jpg",
+      "backups": [
+        {
+          "source": "Internet Archive (archive.org) - 480p/360p MP4, smaller file",
+          "video_url": "https://archive.org/download/the-incredible-hulk-1982/Incredible%20Hulk%201982/The%20Incredible%20Hulk%201982%20Episode%2004%20%E2%80%93%20When%20Monsters%20Meet.mp4",
+          "embed_url": "https://archive.org/embed/the-incredible-hulk-1982/Incredible%20Hulk%201982/The%20Incredible%20Hulk%201982%20Episode%2004%20%E2%80%93%20When%20Monsters%20Meet.mp4",
+          "page_url": "https://archive.org/details/the-incredible-hulk-1982",
+          "duration_seconds": 1366
+        }
+      ],
+      "dailymotion": null
+    },
+    {
+      "episode": 5,
+      "title": "The Cyclops Project",
+      "air_date": "1982-10-16",
+      "synopsis": "Cyclops, the world's most powerful defense computer, malfunctions and tries to take over the world with the Hulk's help.",
+      "video_url": "https://archive.org/download/incredible-hulk-1982-cartoon-series/Hulk%201982%20Episode%2005%20The%20Cyclops%20Project.mp4",
+      "source": "Internet Archive (archive.org) - 720p MP4",
+      "page_url": "https://archive.org/details/incredible-hulk-1982-cartoon-series",
+      "embed_url": "https://archive.org/embed/incredible-hulk-1982-cartoon-series/Hulk%201982%20Episode%2005%20The%20Cyclops%20Project.mp4",
+      "duration_seconds": 1412,
+      "duration": "23:32",
+      "thumbnail": "thumbs/ep05.jpg",
+      "backups": [
+        {
+          "source": "Internet Archive (archive.org) - 480p/360p MP4, smaller file",
+          "video_url": "https://archive.org/download/the-incredible-hulk-1982/Incredible%20Hulk%201982/The%20Incredible%20Hulk%201982%20Episode%2005%20%E2%80%93%20The%20Cyclops%20Project%20.mp4",
+          "embed_url": "https://archive.org/embed/the-incredible-hulk-1982/Incredible%20Hulk%201982/The%20Incredible%20Hulk%201982%20Episode%2005%20%E2%80%93%20The%20Cyclops%20Project%20.mp4",
+          "page_url": "https://archive.org/details/the-incredible-hulk-1982",
+          "duration_seconds": 1369
+        }
+      ],
+      "dailymotion": null
+    },
+    {
+      "episode": 6,
+      "title": "Bruce Banner Unmasked",
+      "air_date": "1982-10-23",
+      "synopsis": "The Puppet Master tries to control the Hulk to take over Mesa City, and the army finally learns the Hulk's secret identity.",
+      "video_url": "https://archive.org/download/incredible-hulk-1982-cartoon-series/Hulk%201982%20Episode%2006%20Bruce%20Banner%20Unmasked.mp4",
+      "source": "Internet Archive (archive.org) - 720p MP4",
+      "page_url": "https://archive.org/details/incredible-hulk-1982-cartoon-series",
+      "embed_url": "https://archive.org/embed/incredible-hulk-1982-cartoon-series/Hulk%201982%20Episode%2006%20Bruce%20Banner%20Unmasked.mp4",
+      "duration_seconds": 1416,
+      "duration": "23:36",
+      "thumbnail": "thumbs/ep06.jpg",
+      "backups": [
+        {
+          "source": "Internet Archive (archive.org) - 480p/360p MP4, smaller file",
+          "video_url": "https://archive.org/download/the-incredible-hulk-1982/Incredible%20Hulk%201982/The%20Incredible%20Hulk%201982%20Episode%2006%20%E2%80%93%20Bruce%20Banner%20Unmasked.mp4",
+          "embed_url": "https://archive.org/embed/the-incredible-hulk-1982/Incredible%20Hulk%201982/The%20Incredible%20Hulk%201982%20Episode%2006%20%E2%80%93%20Bruce%20Banner%20Unmasked.mp4",
+          "page_url": "https://archive.org/details/the-incredible-hulk-1982",
+          "duration_seconds": 1370
+        }
+      ],
+      "dailymotion": null
+    },
+    {
+      "episode": 7,
+      "title": "The Creature and the Cavegirl",
+      "air_date": "1982-10-30",
+      "synopsis": "A time projector meant to stop the Hulk's creation malfunctions and sends the lab and everyone in it to 1,000,000 B.C.",
+      "video_url": "https://archive.org/download/incredible-hulk-1982-cartoon-series/Hulk%201982%20Episode%2007%20The%20Creature%20and%20the%20Cavegirl.mp4",
+      "source": "Internet Archive (archive.org) - 720p MP4",
+      "page_url": "https://archive.org/details/incredible-hulk-1982-cartoon-series",
+      "embed_url": "https://archive.org/embed/incredible-hulk-1982-cartoon-series/Hulk%201982%20Episode%2007%20The%20Creature%20and%20the%20Cavegirl.mp4",
+      "duration_seconds": 1416,
+      "duration": "23:35",
+      "thumbnail": "thumbs/ep07.jpg",
+      "backups": [
+        {
+          "source": "Internet Archive (archive.org) - 480p/360p MP4, smaller file",
+          "video_url": "https://archive.org/download/the-incredible-hulk-1982/Incredible%20Hulk%201982/The%20Incredible%20Hulk%201982%20Episode%2007%20%E2%80%93%20The%20Creature%20and%20the%20Cavegirl.mp4",
+          "embed_url": "https://archive.org/embed/the-incredible-hulk-1982/Incredible%20Hulk%201982/The%20Incredible%20Hulk%201982%20Episode%2007%20%E2%80%93%20The%20Creature%20and%20the%20Cavegirl.mp4",
+          "page_url": "https://archive.org/details/the-incredible-hulk-1982",
+          "duration_seconds": 1462
+        }
+      ],
+      "dailymotion": null
+    },
+    {
+      "episode": 8,
+      "title": "It Lives! It Grows! It Destroys!",
+      "air_date": "1982-11-13",
+      "synopsis": "A rival scientist's part-plant, part-animal creature escapes Gamma Base and grows out of control, eating everything in its path.",
+      "video_url": "https://archive.org/download/incredible-hulk-1982-cartoon-series/Hulk%201982%20Episode%2008%20It%20Lives%21%20It%20Grows%21%20It%20Destroys%21.mp4",
+      "source": "Internet Archive (archive.org) - 720p MP4",
+      "page_url": "https://archive.org/details/incredible-hulk-1982-cartoon-series",
+      "embed_url": "https://archive.org/embed/incredible-hulk-1982-cartoon-series/Hulk%201982%20Episode%2008%20It%20Lives%21%20It%20Grows%21%20It%20Destroys%21.mp4",
+      "duration_seconds": 1405,
+      "duration": "23:25",
+      "thumbnail": "thumbs/ep08.jpg",
+      "backups": [
+        {
+          "source": "Internet Archive (archive.org) - 480p/360p MP4, smaller file",
+          "video_url": "https://archive.org/download/the-incredible-hulk-1982/Incredible%20Hulk%201982/The%20Incredible%20Hulk%201982%20Episode%2008%20%E2%80%93%20It%20Lives%21%20It%20Grows%21%20It%20Destroys%21.mp4",
+          "embed_url": "https://archive.org/embed/the-incredible-hulk-1982/Incredible%20Hulk%201982/The%20Incredible%20Hulk%201982%20Episode%2008%20%E2%80%93%20It%20Lives%21%20It%20Grows%21%20It%20Destroys%21.mp4",
+          "page_url": "https://archive.org/details/the-incredible-hulk-1982",
+          "duration_seconds": 1363
+        }
+      ],
+      "dailymotion": null
+    },
+    {
+      "episode": 9,
+      "title": "The Incredible Shrinking Hulk",
+      "air_date": "1983-09-24",
+      "synopsis": "A gamma experiment shrinks Bruce to one inch tall while two spies try to steal a new tank.",
+      "video_url": "https://archive.org/download/incredible-hulk-1982-cartoon-series/Hulk%201982%20Episode%2009%20The%20Incredible%20Shrinking%20Hulk.mp4",
+      "source": "Internet Archive (archive.org) - 720p MP4",
+      "page_url": "https://archive.org/details/incredible-hulk-1982-cartoon-series",
+      "embed_url": "https://archive.org/embed/incredible-hulk-1982-cartoon-series/Hulk%201982%20Episode%2009%20The%20Incredible%20Shrinking%20Hulk.mp4",
+      "duration_seconds": 1417,
+      "duration": "23:37",
+      "thumbnail": "thumbs/ep09.jpg",
+      "backups": [
+        {
+          "source": "Internet Archive (archive.org) - 480p/360p MP4, smaller file",
+          "video_url": "https://archive.org/download/the-incredible-hulk-1982/Incredible%20Hulk%201982/The%20Incredible%20Hulk%201982%20Episode%2009%20%E2%80%93%20The%20Incredible%20Shrinking%20Hulk.mp4",
+          "embed_url": "https://archive.org/embed/the-incredible-hulk-1982/Incredible%20Hulk%201982/The%20Incredible%20Hulk%201982%20Episode%2009%20%E2%80%93%20The%20Incredible%20Shrinking%20Hulk.mp4",
+          "page_url": "https://archive.org/details/the-incredible-hulk-1982",
+          "duration_seconds": 1371
+        }
+      ],
+      "dailymotion": null
+    },
+    {
+      "episode": 10,
+      "title": "Punks on Wheels",
+      "air_date": "1983-09-17",
+      "synopsis": "A futuristic biker gang kidnaps Rita, and Bruce discovers they work for the Leader, who wants to steal vibranium.",
+      "video_url": "https://archive.org/download/incredible-hulk-1982-cartoon-series/Hulk%201982%20Episode%2010%20Punks%20on%20Wheels.mp4",
+      "source": "Internet Archive (archive.org) - 720p MP4",
+      "page_url": "https://archive.org/details/incredible-hulk-1982-cartoon-series",
+      "embed_url": "https://archive.org/embed/incredible-hulk-1982-cartoon-series/Hulk%201982%20Episode%2010%20Punks%20on%20Wheels.mp4",
+      "duration_seconds": 1407,
+      "duration": "23:26",
+      "thumbnail": "thumbs/ep10.jpg",
+      "backups": [
+        {
+          "source": "Internet Archive (archive.org) - 480p/360p MP4, smaller file",
+          "video_url": "https://archive.org/download/the-incredible-hulk-1982/Incredible%20Hulk%201982/The%20Incredible%20Hulk%201982%20Episode%2010%20%E2%80%93%20Punks%20on%20Wheels.mp4",
+          "embed_url": "https://archive.org/embed/the-incredible-hulk-1982/Incredible%20Hulk%201982/The%20Incredible%20Hulk%201982%20Episode%2010%20%E2%80%93%20Punks%20on%20Wheels.mp4",
+          "page_url": "https://archive.org/details/the-incredible-hulk-1982",
+          "duration_seconds": 1363
+        }
+      ],
+      "dailymotion": null
+    },
+    {
+      "episode": 11,
+      "title": "Enter: She-Hulk",
+      "air_date": "1983-10-01",
+      "synopsis": "Bruce and Rick visit his cousin Jennifer Walters in Los Angeles to learn how she keeps her mind as She-Hulk, while Hydra tries to take over the city.",
+      "video_url": "https://archive.org/download/incredible-hulk-1982-cartoon-series/Hulk%201982%20Episode%2011%20Enter%20She-Hulk.mp4",
+      "source": "Internet Archive (archive.org) - 720p MP4",
+      "page_url": "https://archive.org/details/incredible-hulk-1982-cartoon-series",
+      "embed_url": "https://archive.org/embed/incredible-hulk-1982-cartoon-series/Hulk%201982%20Episode%2011%20Enter%20She-Hulk.mp4",
+      "duration_seconds": 1416,
+      "duration": "23:36",
+      "thumbnail": "thumbs/ep11.jpg",
+      "backups": [
+        {
+          "source": "Internet Archive (archive.org) - 480p/360p MP4, smaller file",
+          "video_url": "https://archive.org/download/the-incredible-hulk-1982/Incredible%20Hulk%201982/The%20Incredible%20Hulk%201982%20Episode%2011%20%E2%80%93%20Enter-%20She-Hulk.mp4",
+          "embed_url": "https://archive.org/embed/the-incredible-hulk-1982/Incredible%20Hulk%201982/The%20Incredible%20Hulk%201982%20Episode%2011%20%E2%80%93%20Enter-%20She-Hulk.mp4",
+          "page_url": "https://archive.org/details/the-incredible-hulk-1982",
+          "duration_seconds": 1371
+        }
+      ],
+      "dailymotion": null
+    },
+    {
+      "episode": 12,
+      "title": "The Boy Who Saw Tomorrow",
+      "air_date": "1982-11-06",
+      "synopsis": "Betty's psychic nephew Jonah foresees Betty's space shuttle crashing into a mountain, with the Hulk and a madman involved.",
+      "video_url": "https://archive.org/download/incredible-hulk-1982-cartoon-series/Hulk%201982%20Episode%2012%20The%20Boy%20Who%20Saw%20Tomorrow.mp4",
+      "source": "Internet Archive (archive.org) - 720p MP4",
+      "page_url": "https://archive.org/details/incredible-hulk-1982-cartoon-series",
+      "embed_url": "https://archive.org/embed/incredible-hulk-1982-cartoon-series/Hulk%201982%20Episode%2012%20The%20Boy%20Who%20Saw%20Tomorrow.mp4",
+      "duration_seconds": 1410,
+      "duration": "23:29",
+      "thumbnail": "thumbs/ep12.jpg",
+      "backups": [
+        {
+          "source": "Internet Archive (archive.org) - 480p/360p MP4, smaller file",
+          "video_url": "https://archive.org/download/the-incredible-hulk-1982/Incredible%20Hulk%201982/The%20Incredible%20Hulk%201982%20Episode%2012%20%E2%80%93%20The%20Boy%20Who%20Saw%20Tomorrow.mp4",
+          "embed_url": "https://archive.org/embed/the-incredible-hulk-1982/Incredible%20Hulk%201982/The%20Incredible%20Hulk%201982%20Episode%2012%20%E2%80%93%20The%20Boy%20Who%20Saw%20Tomorrow.mp4",
+          "page_url": "https://archive.org/details/the-incredible-hulk-1982",
+          "duration_seconds": 1465
+        }
+      ],
+      "dailymotion": null
+    },
+    {
+      "episode": 13,
+      "title": "The Hulk Destroys Bruce Banner",
+      "air_date": "1983-10-08",
+      "synopsis": "Bruce turns into the Hulk mid-teleport while testing his Transmat, and Betty leads the hunt to capture the Hulk and save Bruce.",
+      "video_url": "https://archive.org/download/incredible-hulk-1982-cartoon-series/Hulk%201982%20Episode%2013%20The%20Hulk%20Destroys%20Bruce%20Banner.mp4",
+      "source": "Internet Archive (archive.org) - 720p MP4",
+      "page_url": "https://archive.org/details/incredible-hulk-1982-cartoon-series",
+      "embed_url": "https://archive.org/embed/incredible-hulk-1982-cartoon-series/Hulk%201982%20Episode%2013%20The%20Hulk%20Destroys%20Bruce%20Banner.mp4",
+      "duration_seconds": 1424,
+      "duration": "23:43",
+      "thumbnail": "thumbs/ep13.jpg",
+      "backups": [
+        {
+          "source": "Internet Archive (archive.org) - 480p/360p MP4, smaller file",
+          "video_url": "https://archive.org/download/the-incredible-hulk-1982/Incredible%20Hulk%201982/The%20Incredible%20Hulk%201982%20Episode%2013%20%E2%80%93%20The%20Hulk%20Destroys%20Bruce%20Banner.mp4",
+          "embed_url": "https://archive.org/embed/the-incredible-hulk-1982/Incredible%20Hulk%201982/The%20Incredible%20Hulk%201982%20Episode%2013%20%E2%80%93%20The%20Hulk%20Destroys%20Bruce%20Banner.mp4",
+          "page_url": "https://archive.org/details/the-incredible-hulk-1982",
+          "duration_seconds": 1477
+        }
+      ],
+      "dailymotion": null
+    }
+  ]
+}
