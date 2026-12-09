@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Incredible Hulk 1982 – TV Viewer</title>
+<link rel="icon" href="icon.png">
+<style>
+:root{--green:#5fd43b;--dark:#0d150c;--panel:#1a2618;--text:#f2f7ee;--muted:#a9b8a3;--purple:#7b3fa8}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--dark);color:var(--text);font-family:"Trebuchet MS",Arial,sans-serif;overflow:hidden}
+body{font-size:2.2vh}
+#home{position:absolute;inset:0;display:flex;flex-direction:column;padding:3vh 4vw 0}
+header{display:flex;align-items:center;gap:2vw;margin-bottom:2.5vh}
+h1{margin:0;font-size:4.6vh;letter-spacing:.05em;color:var(--green);text-shadow:0 .4vh 0 #1f4d12,0 0 2vh rgba(95,212,59,.35);white-space:nowrap}
+h1 small{display:block;font-size:2vh;color:var(--muted);letter-spacing:.1em;text-shadow:none}
+#search{flex:1;display:flex;align-items:center;gap:1vw;background:var(--panel);border:.35vh solid #2c3f28;border-radius:1.2vh;padding:1.2vh 1.5vw;min-height:7vh;cursor:pointer}
+#search .q{font-size:3vh;flex:1;color:var(--text)}
+#search .q:empty:before{content:"Search by title or episode number…";color:var(--muted)}
+#search .ico{font-size:3.2vh}
+#hint{color:var(--muted);font-size:1.9vh;white-space:nowrap}
+#gridwrap{flex:1;min-height:0;overflow:hidden;position:relative}
+#grid{display:grid;grid-template-columns:repeat(4,1fr);gap:3vh 2vw;padding:1.5vh .8vw 8vh}
+.tile{background:var(--panel);border-radius:1.4vh;overflow:hidden;border:.5vh solid transparent;transition:transform .12s,border-color .12s,box-shadow .12s;position:relative;cursor:pointer}
+.tile img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#000}
+.tile .num{position:absolute;top:1vh;left:1vh;background:var(--green);color:#0b1a07;font-weight:bold;font-size:2.4vh;padding:.3vh 1vh;border-radius:.8vh}
+.tile .watched{position:absolute;top:1vh;right:1vh;background:rgba(0,0,0,.7);color:var(--green);font-size:1.8vh;padding:.3vh .8vh;border-radius:.8vh}
+.tile .prog{position:absolute;left:0;bottom:0;height:.7vh;background:var(--green)}
+.tile .meta{padding:1.2vh 1vw 1.4vh}
+.tile .t{font-size:2.5vh;font-weight:bold;line-height:1.2;min-height:6vh}
+.tile .d{color:var(--muted);font-size:1.8vh;margin-top:.5vh}
+.focus,.tile.focus,#search.focus,.key.focus,.btn.focus{outline:none;border-color:#fff!important;box-shadow:0 0 0 .5vh var(--green),0 0 4vh rgba(95,212,59,.7)}
+.tile.focus{transform:scale(1.07);z-index:2}
+#empty{display:none;text-align:center;color:var(--muted);font-size:3vh;margin-top:10vh}
+#detail{height:9vh;color:var(--muted);font-size:2.1vh;padding:1vh .5vw 2vh;border-top:.2vh solid #2c3f28;overflow:hidden}
+#detail b{color:var(--text)}
+/* keyboard */
+#kb{position:absolute;left:50%;top:13vh;transform:translateX(-50%);background:#111b10;border:.4vh solid var(--green);border-radius:2vh;padding:2.5vh;display:none;z-index:10;box-shadow:0 2vh 8vh #000}
+#kb .row{display:flex;gap:.8vh;margin-bottom:.8vh;justify-content:center}
+.key{min-width:6.4vh;height:6.4vh;display:flex;align-items:center;justify-content:center;background:var(--panel);border:.35vh solid #2c3f28;border-radius:1vh;font-size:2.8vh;cursor:pointer;padding:0 1.2vh}
+.key.wide{min-width:16vh}
+#kbq{font-size:3.2vh;text-align:center;margin-bottom:1.5vh;min-height:4vh}
+/* player */
+#player{position:absolute;inset:0;background:#000;display:none;z-index:20}
+#player video,#player iframe{width:100%;height:100%;border:0;background:#000}
+#osd{position:absolute;left:0;right:0;bottom:0;padding:4vh 4vw;background:linear-gradient(transparent,rgba(0,0,0,.9));transition:opacity .3s}
+#osd.hide{opacity:0}
+#osd .title{font-size:3.4vh;font-weight:bold}
+#osd .sub{color:var(--muted);font-size:2vh;margin:.6vh 0 1.6vh}
+#bar{height:1vh;background:#333;border-radius:1vh;overflow:hidden}
+#bar div{height:100%;background:var(--green);width:0}
+#time{display:flex;justify-content:space-between;color:var(--muted);font-size:2vh;margin-top:.8vh}
+#btns{display:flex;gap:1.5vw;margin-top:2vh}
+.btn{background:rgba(40,60,36,.9);border:.35vh solid #2c3f28;border-radius:1vh;padding:1.2vh 2vw;font-size:2.4vh;cursor:pointer}
+#toast{position:absolute;top:5vh;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.8);padding:1.5vh 3vw;border-radius:1vh;font-size:2.6vh;display:none}
+#nextup{position:absolute;right:4vw;top:5vh;background:rgba(10,20,8,.95);border:.4vh solid var(--green);border-radius:1.5vh;padding:2.5vh;display:none;max-width:40vw}
+#nextup .lbl{color:var(--green);font-size:2vh;letter-spacing:.1em}
+#nextup .nt{font-size:3vh;font-weight:bold;margin:.8vh 0 1.2vh}
+#spinner{position:absolute;top:50%;left:50%;width:8vh;height:8vh;margin:-4vh;border:.8vh solid rgba(95,212,59,.25);border-top-color:var(--green);border-radius:50%;animation:spin 1s linear infinite;display:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div id="home">
+  <header>
+    <h1>THE INCREDIBLE HULK<small>1982 ANIMATED SERIES · 13 EPISODES</small></h1>
+    <div id="search" tabindex="0"><span class="ico">🔍</span><span class="q" id="q"></span></div>
+    <div id="hint">◀ ▲ ▼ ▶ move · OK play</div>
+  </header>
+  <div id="gridwrap"><div id="grid"></div><div id="empty">No episodes match. Press OK on the search box to change it.</div></div>
+  <div id="detail"></div>
+</div>
+<div id="kb"><div id="kbq"></div><div id="kbrows"></div></div>
+<div id="player">
+  <video id="video" playsinline preload="auto"></video>
+  <div id="spinner"></div>
+  <div id="toast"></div>
+  <div id="nextup"><div class="lbl">UP NEXT IN <span id="count">10</span></div><div class="nt" id="nexttitle"></div><div class="btn focus" id="nextbtn">▶ Play now</div></div>
+  <div id="osd">
+    <div class="title" id="ptitle"></div>
+    <div class="sub" id="psub"></div>
+    <div id="bar"><div></div></div>
+    <div id="time"><span id="cur">0:00</span><span id="dur">0:00</span></div>
+    <div id="btns">
+      <div class="btn" data-a="restart">⏮ Restart</div>
+      <div class="btn" data-a="back10">⏪ 10s</div>
+      <div class="btn" data-a="toggle">⏯ Play/Pause</div>
+      <div class="btn" data-a="fwd30">30s ⏩</div>
+      <div class="btn" data-a="next">⏭ Next episode</div>
+      <div class="btn" data-a="quality">Quality: HD</div>
+      <div class="btn" data-a="close">✕ Back to episodes</div>
+    </div>
+  </div>
+</div>
+<script>
+const DATA = __EPISODES__;
+const EPS = DATA.episodes;
+const COLS = 4;
+const $ = s => document.querySelector(s);
+const store = {
+  get(k,d){try{const v=localStorage.getItem('hulk82:'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+  set(k,v){try{localStorage.setItem('hulk82:'+k,JSON.stringify(v))}catch(e){}}
+};
+let query = '', list = EPS.slice(), focusIdx = store.get('lastFocus',0), mode = 'home';
+let current = null, quality = store.get('quality','hd');
+
+function fmt(s){s=Math.max(0,Math.floor(s||0));const m=Math.floor(s/60);return m+':'+String(s%60).padStart(2,'0')}
+function niceDate(d){const [y,m,dd]=d.split('-').map(Number);return new Date(y,m-1,dd).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}
+
+function filter(){
+  const q = query.trim().toLowerCase();
+  list = !q ? EPS.slice() : EPS.filter(e => String(e.episode)===q || ('episode '+e.episode)===q || e.title.toLowerCase().replace(/[^a-z0-9 ]/g,'').includes(q.replace(/[^a-z0-9 ]/g,'')) || (/^\d+$/.test(q) && String(e.episode).startsWith(q)));
+  $('#q').textContent = query;
+  renderGrid();
+}
+function renderGrid(){
+  const g = $('#grid'); g.innerHTML='';
+  list.forEach((e,i) => {
+    const p = store.get('pos'+e.episode,0), w = store.get('done'+e.episode,false);
+    const t = document.createElement('div'); t.className='tile'; t.dataset.i=i;
+    t.innerHTML = `<img src="${e.thumbnail}" alt=""><div class="num">EP ${e.episode}</div>${w?'<div class="watched">✓ Watched</div>':''}${(!w&&p>30)?`<div class="prog" style="width:${Math.min(100,p/e.duration_seconds*100)}%"></div>`:''}<div class="meta"><div class="t">${e.title}</div><div class="d">${niceDate(e.air_date)} · ${e.duration}</div></div>`;
+    t.addEventListener('click',()=>{focusIdx=i;play(e)});
+    g.appendChild(t);
+  });
+  $('#empty').style.display = list.length? 'none':'block';
+  if (focusIdx >= list.length) focusIdx = list.length-1;
+  setFocus(list.length ? focusIdx : -1);
+}
+function setFocus(i){
+  document.querySelectorAll('.focus').forEach(el=>el.classList.remove('focus'));
+  focusIdx = i;
+  if (i < 0){ $('#search').classList.add('focus'); $('#detail').innerHTML = 'Press <b>OK</b> to search by title or episode number. Press <b>▼</b> to go to the episodes.'; gridOffset=0; scrollGrid(0); return; }
+  const t = $('#grid').children[i]; if(!t) return;
+  t.classList.add('focus'); store.set('lastFocus', i);
+  const e = list[i], p = store.get('pos'+e.episode,0);
+  $('#detail').innerHTML = `<b>Episode ${e.episode}: ${e.title}</b> — ${e.synopsis}${p>30&&!store.get('done'+e.episode,false)?' <b>(Resumes at '+fmt(p)+')</b>':''}`;
+  scrollGrid(Math.floor(i/COLS));
+}
+let gridOffset=0;
+function scrollGrid(row){
+  const g=$('#grid'), wrapH=$('#gridwrap').clientHeight, pad=window.innerHeight*0.03;
+  const t=g.children[row*COLS]; if(!t){ return; }
+  if (row===0) gridOffset=0;
+  else {
+    const top=t.offsetTop, bot=top+t.offsetHeight;
+    if (bot + pad > gridOffset + wrapH) gridOffset = bot + pad - wrapH;
+    if (top - pad < gridOffset) gridOffset = Math.max(0, top - pad);
+  }
+  g.style.transform = `translateY(${-gridOffset}px)`;
+}
+function homeKey(k){
+  const n = list.length;
+  if (focusIdx < 0){
+    if (k==='down' && n) setFocus(0);
+    else if (k==='ok') openKb();
+    else if (k==='back' && query){ query=''; filter(); }
+    else return false;
+    return true;
+  }
+  const r = Math.floor(focusIdx/COLS), c = focusIdx%COLS;
+  if (k==='right' && focusIdx < n-1) setFocus(focusIdx+1);
+  else if (k==='left' && c>0) setFocus(focusIdx-1);
+  else if (k==='left' && c===0 && focusIdx>0) setFocus(focusIdx-1);
+  else if (k==='down'){ if (focusIdx+COLS < n) setFocus(focusIdx+COLS); else if (Math.floor((n-1)/COLS) > r) setFocus(n-1); }
+  else if (k==='up'){ if (r===0) setFocus(-1); else setFocus(focusIdx-COLS); }
+  else if (k==='ok') play(list[focusIdx]);
+  else if (k==='back' && query){ query=''; filter(); setFocus(-1); }
+  else return false;
+  return true;
+}
+/* on-screen keyboard */
+const KB = [['1','2','3','4','5','6','7','8','9','0'],['A','B','C','D','E','F','G','H','I','J'],['K','L','M','N','O','P','Q','R','S','T'],['U','V','W','X','Y','Z','-','!',':','\''],['SPACE','DELETE','CLEAR','DONE']];
+let kbR=1,kbC=0;
+function openKb(){ mode='kb'; $('#kb').style.display='block'; drawKb(); }
+function closeKb(){ mode='home'; $('#kb').style.display='none'; setFocus(list.length?0:-1); }
+function drawKb(){
+  $('#kbq').textContent = query || 'Type a title or number';
+  $('#kbrows').innerHTML = KB.map((row,r)=>`<div class="row">${row.map((k,c)=>`<div class="key${k.length>1?' wide':''}${r===kbR&&c===kbC?' focus':''}" data-r="${r}" data-c="${c}">${k==='SPACE'?'␣ Space':k==='DELETE'?'⌫ Delete':k==='CLEAR'?'Clear':k==='DONE'?'✓ Done':k}</div>`).join('')}</div>`).join('');
+  document.querySelectorAll('#kb .key').forEach(el=>el.addEventListener('click',()=>{kbR=+el.dataset.r;kbC=+el.dataset.c;kbPress()}));
+}
+function kbPress(){
+  const k = KB[kbR][kbC];
+  if (k==='SPACE') query+=' '; else if (k==='DELETE') query=query.slice(0,-1); else if (k==='CLEAR') query=''; else if (k==='DONE'){ closeKb(); return; } else query+=k.toLowerCase();
+  filter(); drawKb(); $('#kb').style.display='block';
+  document.querySelectorAll('.tile.focus').forEach(el=>el.classList.remove('focus'));
+}
+function kbKey(k){
+  if (k==='up') kbR=Math.max(0,kbR-1);
+  else if (k==='down') kbR=Math.min(KB.length-1,kbR+1);
+  else if (k==='left') kbC=Math.max(0,kbC-1);
+  else if (k==='right') kbC=kbC+1;
+  else if (k==='ok') { kbPress(); return true; }
+  else if (k==='back') { closeKb(); return true; }
+  else return false;
+  kbC=Math.min(kbC,KB[kbR].length-1); drawKb(); return true;
+}
+/* player */
+const V = $('#video');
+let osdTimer=null, btnIdx=2, nextTimer=null, nextCount=10, triedFallback=false;
+function srcFor(e,q){ return q==='sd' ? e.backups[0].video_url : e.video_url; }
+function play(e, startAt){
+  current = e; mode='player'; triedFallback=false; hideNext();
+  $('#player').style.display='block';
+  $('#ptitle').textContent = `Episode ${e.episode}: ${e.title}`;
+  $('#psub').textContent = `Aired ${niceDate(e.air_date)} · ${e.synopsis}`;
+  $('.btn[data-a=quality]').textContent = 'Quality: ' + (quality==='hd'?'HD':'SD');
+  const saved = store.get('pos'+e.episode,0), done = store.get('done'+e.episode,false);
+  const t = startAt!==undefined ? startAt : ((saved>30 && !done) ? saved-3 : 0);
+  V.src = srcFor(e,quality); V.load();
+  V.addEventListener('loadedmetadata', function once(){ V.removeEventListener('loadedmetadata',once); if(t>0) try{V.currentTime=t}catch(err){} }, {once:true});
+  const pr = V.play(); if (pr && pr.catch) pr.catch(()=>{ toast('Press OK to play'); });
+  $('#spinner').style.display='block';
+  if (history.state !== 'player') history.pushState('player','');
+  btnIdx=2; drawBtns(); showOsd();
+  if (t>0) toast('Resuming at '+fmt(t));
+}
+function closePlayer(fromPop){
+  if (current && V.currentTime>0) savePos();
+  current = null; V.pause(); V.removeAttribute('src'); V.load();
+  $('#player').style.display='none'; mode='home'; hideNext();
+  if (!fromPop && history.state === 'player') history.back();
+  renderGrid();
+}
+function savePos(){ if(!current || !V.currentSrc || V.currentTime < 1) return; const t=V.currentTime, d=V.duration||current.duration_seconds; store.set('pos'+current.episode, t); if (d && t > d-90) store.set('done'+current.episode,true); }
+function toast(msg){ const t=$('#toast'); t.textContent=msg; t.style.display='block'; clearTimeout(t._h); t._h=setTimeout(()=>t.style.display='none',2500); }
+function showOsd(){ $('#osd').classList.remove('hide'); clearTimeout(osdTimer); osdTimer=setTimeout(()=>{ if(!V.paused) $('#osd').classList.add('hide') },4500); }
+function drawBtns(){ document.querySelectorAll('#btns .btn').forEach((b,i)=>b.classList.toggle('focus', i===btnIdx)); }
+function nextEp(){ const i = EPS.indexOf(current); return EPS[(i+1)%EPS.length]; }
+function act(a){
+  if (a==='toggle'){ V.paused ? V.play() : V.pause(); }
+  else if (a==='back10') V.currentTime = Math.max(0,V.currentTime-10);
+  else if (a==='fwd30') V.currentTime = Math.min((V.duration||1e9)-1,V.currentTime+30);
+  else if (a==='restart') V.currentTime = 0;
+  else if (a==='next'){ savePos(); play(nextEp(),0); }
+  else if (a==='quality'){ quality = quality==='hd'?'sd':'hd'; store.set('quality',quality); const t=V.currentTime; play(current,t); toast(quality==='hd'?'HD (720p)':'SD (smaller, for slow internet)'); }
+  else if (a==='close') closePlayer();
+}
+document.querySelectorAll('#btns .btn').forEach((b,i)=>b.addEventListener('click',()=>{btnIdx=i;drawBtns();act(b.dataset.a)}));
+function playerKey(k){
+  if ($('#nextup').style.display==='block'){
+    if (k==='ok'){ hideNext(); play(nextEp(),0); return true; }
+    if (k==='back'){ hideNext(); closePlayer(); return true; }
+  }
+  const osdVisible = !$('#osd').classList.contains('hide');
+  if (k==='back'){ closePlayer(); return true; }
+  if (k==='playpause'){ act('toggle'); showOsd(); return true; }
+  if (k==='rew'){ act('back10'); showOsd(); return true; }
+  if (k==='ff'){ act('fwd30'); showOsd(); return true; }
+  if (!osdVisible){ // first press just shows the controls (except quick seek)
+    if (k==='left'){ act('back10'); toast('⏪ 10 seconds'); }
+    else if (k==='right'){ act('fwd30'); toast('30 seconds ⏩'); }
+    else if (k==='ok'){ act('toggle'); }
+    showOsd(); return true;
+  }
+  const nb = document.querySelectorAll('#btns .btn').length;
+  if (k==='left') btnIdx=Math.max(0,btnIdx-1);
+  else if (k==='right') btnIdx=Math.min(nb-1,btnIdx+1);
+  else if (k==='ok') act(document.querySelectorAll('#btns .btn')[btnIdx].dataset.a);
+  else if (k==='up'||k==='down') {}
+  drawBtns(); showOsd(); return true;
+}
+function showNext(){ const n=nextEp(); $('#nexttitle').textContent=`Episode ${n.episode}: ${n.title}`; nextCount=10; $('#count').textContent=nextCount; $('#nextup').style.display='block'; clearInterval(nextTimer); nextTimer=setInterval(()=>{ nextCount--; $('#count').textContent=nextCount; if(nextCount<=0){ hideNext(); play(n,0);} },1000); }
+function hideNext(){ clearInterval(nextTimer); $('#nextup').style.display='none'; }
+$('#nextbtn').addEventListener('click',()=>{hideNext();play(nextEp(),0)});
+V.addEventListener('timeupdate',()=>{ if(!current) return; const d=V.duration||current.duration_seconds; $('#bar div').style.width=(V.currentTime/d*100)+'%'; $('#cur').textContent=fmt(V.currentTime); $('#dur').textContent=fmt(d); if(Math.floor(V.currentTime)%5===0) savePos(); });
+V.addEventListener('playing',()=>{ $('#spinner').style.display='none'; showOsd(); });
+V.addEventListener('waiting',()=>{ $('#spinner').style.display='block'; });
+V.addEventListener('pause',()=>{ $('#osd').classList.remove('hide'); savePos(); });
+V.addEventListener('ended',()=>{ store.set('done'+current.episode,true); store.set('pos'+current.episode,0); if (current.episode < EPS.length) showNext(); else { toast('That was the last episode!'); setTimeout(()=>closePlayer(),3000); } });
+V.addEventListener('error',()=>{ if(!current) return; if(!triedFallback){ triedFallback=true; const t=V.currentTime; quality = quality==='hd'?'sd':'hd'; toast('Trying the backup copy…'); V.src=srcFor(current,quality); V.load(); V.play().catch(()=>{}); if(t) V.currentTime=t; } else { $('#spinner').style.display='none'; toast('This video would not load. Check your internet and try again.'); } });
+window.addEventListener('popstate',()=>{ if (mode==='player') closePlayer(true); });
+/* key mapping: Fire TV remote sends arrow keys, Enter (select), Back (Escape/Backspace or keyCode 4), media keys */
+function keyName(e){
+  const k=e.key, c=e.keyCode;
+  if (k==='ArrowUp'||c===38) return 'up'; if (k==='ArrowDown'||c===40) return 'down';
+  if (k==='ArrowLeft'||c===37) return 'left'; if (k==='ArrowRight'||c===39) return 'right';
+  if (k==='Enter'||k===' '||c===13||c===23||k==='Select') return 'ok';
+  if (k==='Escape'||k==='Backspace'||k==='GoBack'||k==='BrowserBack'||c===27||c===8||c===4||c===10009) return 'back';
+  if (k==='MediaPlayPause'||k==='MediaPlay'||k==='MediaPause'||c===179||c===85||c===126||c===127) return 'playpause';
+  if (k==='MediaRewind'||c===227||c===89||c===412) return 'rew';
+  if (k==='MediaFastForward'||c===228||c===90||c===417) return 'ff';
+  if (k==='MediaTrackNext'||c===176) return 'nexttrack';
+  return null;
+}
+document.addEventListener('keydown',e=>{
+  let k = keyName(e);
+  if (mode==='home' && focusIdx<0 && e.key && e.key.length===1 && /[a-z0-9 :!'-]/i.test(e.key)){ query+=e.key.toLowerCase(); filter(); setFocus(-1); e.preventDefault(); return; }
+  if (!k) return;
+  if (k==='nexttrack' && mode==='player'){ act('next'); e.preventDefault(); return; }
+  let handled = mode==='player' ? playerKey(k) : mode==='kb' ? kbKey(k) : homeKey(k);
+  if (handled) e.preventDefault();
+});
+/* hook for the Fire TV app wrapper: returns true if the page handled Back */
+window.hulkBack = function(){
+  if (mode==='player'){ closePlayer(); return true; }
+  if (mode==='kb'){ closeKb(); return true; }
+  if (query){ query=''; filter(); return true; }
+  return false;
+};
+$('#search').addEventListener('click',()=>{ setFocus(-1); openKb(); });
+window.__state=()=>({mode,focusIdx,q:query,n:list.length,focused:(document.querySelector('.focus')||{}).textContent?.slice(0,40)});
+window.__api={setFocus};
+filter();
+</script>
+</body>
+</html>
