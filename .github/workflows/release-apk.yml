@@ -1,0 +1,37 @@
+name: Publish Fire TV APK
+on:
+  push:
+    branches: [main]
+    paths: ['HulkTV.apk.b64', '.github/workflows/release-apk.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Decode APK
+        run: base64 -d HulkTV.apk.b64 > HulkTV.apk && ls -la HulkTV.apk && sha256sum HulkTV.apk
+      - name: Create or update release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view v1.0 >/dev/null 2>&1; then
+            gh release upload v1.0 HulkTV.apk --clobber
+          else
+            gh release create v1.0 HulkTV.apk --title "Hulk 1982 for Fire TV v1.0" --notes "Sideload on Fire TV with the Downloader app."
+          fi
+      - name: Copy APK onto the Pages site (gh-pages/hulk.apk)
+        run: |
+          cp HulkTV.apk /tmp/hulk.apk
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin gh-pages
+          git checkout gh-pages
+          cp /tmp/hulk.apk hulk.apk
+          git add hulk.apk
+          git commit -m "Publish hulk.apk" || echo "no change"
+          git push origin gh-pages
